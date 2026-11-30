@@ -7,9 +7,15 @@
       url.searchParams.set('v', timestamp);
       image.src = url.href;
 
-      const popup = image.closest('a.popup');
-      if (popup) {
-        popup.href = url.href;
+      const link = image.closest('a.popup');
+      if (link) {
+        // Keep .popup for the theme's caption/layout styles, but stop the
+        // click before it reaches the lightbox so the link opens normally.
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.style.cursor = 'pointer';
+        link.addEventListener('click', (event) => event.stopImmediatePropagation(), true);
       }
     });
   })();
