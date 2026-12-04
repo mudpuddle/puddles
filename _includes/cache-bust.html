@@ -9,8 +9,8 @@
 
       const link = image.closest('a.popup');
       if (link) {
-        // Keep .popup for the theme's caption/layout styles, but stop the
-        // click before it reaches the lightbox so the link opens normally.
+        /* Keep .popup for the theme's caption/layout styles, but stop the
+           click before it reaches the lightbox so the link opens normally. */
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener';
